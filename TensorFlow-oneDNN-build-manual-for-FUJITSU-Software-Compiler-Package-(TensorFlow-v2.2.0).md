@@ -15,7 +15,7 @@
 ```
 $ git clone https://github.com/fujitsu/tensorflow.git
 $ cd tensorflow
-$ git checkout -b fujitsu_v2.2.0L02_for_a64fx fujitsu_v2.2.0L02_for_a64fx
+$ git checkout -b fujitsu_v2.2.0_for_a64fx origin/fujitsu_v2.2.0_for_a64fx
 ```
 
 ### 2. Environment Setting
@@ -199,4 +199,5 @@ $ pjsub 323_run_finetuning-2process.sh
 ```
  
 ## Copyright
+  Copyright RIKEN LIMITED 2021  
   Copyright FUJITSU LIMITED 2021
