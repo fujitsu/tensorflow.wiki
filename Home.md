@@ -6,6 +6,8 @@
 * TensorFlow v2.2.0
 > [TensorFlow oneDNN build manual for FUJITSU Software Compiler Package (TensorFlow v2.2.0)](https://github.com/fujitsu/tensorflow/wiki/TensorFlow-oneDNN-build-manual-for-FUJITSU-Software-Compiler-Package-(TensorFlow-v2.2.0))
 
+> [TensorFlow oneDNN build manual for FUJITSU Software Compiler Package (TensorFlow v2.2.0) JP](https://github.com/fujitsu/tensorflow/wiki/TensorFlow-oneDNN-build-manual-for-FUJITSU-Software-Compiler-Package-(TensorFlow-v2.2.0)-JP)
+
 ## Performance Tune
 
 # Developer docs
