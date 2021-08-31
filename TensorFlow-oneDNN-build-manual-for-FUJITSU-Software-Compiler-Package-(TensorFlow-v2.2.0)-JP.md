@@ -142,7 +142,7 @@ env.src は `$TENSORFLOW_TOP/fcc_build_script` にあります。
   |-|-|-|-|
   |`fjenv_use_venv` | true | true だと VENVを使う | 設定なしは動作未検証なので、変更しないでください |
   |`fjenv_use_fcc` | true | true だと FCCを使う | 設定なしは動作未検証なので、変更しないでください |
-  |`fjenv_offline_install` | 未定義 (false) | true だとオフラインインストールを行う | 未定義のまま[3.2 ダウンロード用システム手順 (詳細)](#32-ダウンロード用システム手順) |
+  |`fjenv_offline_install` | 未定義 (false) | true だとオフラインインストールを行う | 未定義のまま[3.2 ダウンロード用システム手順 (詳細)](#32-ダウンロード用システム手順-詳細) |
 
 - 構築ディレクトリを設定する  
   ディレクトリ構成図は3章冒頭を参照してください。
