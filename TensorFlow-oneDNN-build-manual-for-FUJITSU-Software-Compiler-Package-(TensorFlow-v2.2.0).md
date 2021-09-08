@@ -411,11 +411,11 @@ BERT performs two types of tasks.
   
   $ bash 300_setup_bert.sh                                # Setup (2 to 3 min.)
   $ bash 311_create_pretraining_data.sh                   # Prepare the data for the first task (1 min.)
-  $ bash 312_run_pretraining.sh                           # Run the first task (1node, 1proc、24core) (10 min.)
-  $ bash 313_run_pretraining-2process.sh                  # Run the first task (1node, 2proc、24core/proc) (8 min.)
+  $ bash 312_run_pretraining.sh                           # Run the first task (1node, 1proc, 24core) (10 min.)
+  $ bash 313_run_pretraining-2process.sh                  # Run the first task (1node, 2proc, 24core/proc) (8 min.)
   $ bash 321_create_finetuning_data.sh                    # Prepare the data for the second task (1 min.)
-  $ bash 322_run_finetuning.sh                            # Run the second task (1node, 1proc、24core) (8 min.)
-  $ bash 323_run_finetuning-2process.sh                   # Run the second task (1node, 2proc、24core/proc) (8 min.)
+  $ bash 322_run_finetuning.sh                            # Run the second task (1node, 1proc, 24core) (8 min.)
+  $ bash 323_run_finetuning-2process.sh                   # Run the second task (1node, 2proc, 24core/proc) (8 min.)
   ```
 
 The running speed of the both tasks can be checked in the output `TimeHistory`.
