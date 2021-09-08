@@ -115,8 +115,8 @@ $ export https_proxy=https://user:pass@proxy_url:port
    - [3.2-B. (オプショナル) サンプルモデル構築に必要なファイルをダウンロードする](#32-B-オプショナル-サンプルモデル構築に必要なファイルをダウンロードする)
    - [3.2-C. インストール対象システムに転送する](#32-C-インストール対象システムに転送する)   
 1. [インストール対象システムで実行](#33-インストール対象システム手順-詳細)
-   - [3.3-A. TensorFlow本体をビルドする](#33-B-TensorFlow本体をビルドする)
-   - [3.3-B. (オプショナル) サンプルモデルを追加する](#33-C-オプショナル-サンプルモデルを構築する)
+   - [3.3-A. TensorFlow本体をビルドする](#33-A-TensorFlow本体をビルドする)
+   - [3.3-B. (オプショナル) サンプルモデルを追加する](#33-B-オプショナル-サンプルモデルを構築する)
 
 ### 3.1. 前準備 (詳細)
 
@@ -141,7 +141,7 @@ env.src は `$TENSORFLOW_TOP/fcc_build_script` にあります。
   |-|-|-|-|
   |`fjenv_use_venv` | true | true だと VENVを使う | 設定なしは動作未検証なので、変更しないでください |
   |`fjenv_use_fcc` | true | true だと FCCを使う | 設定なしは動作未検証なので、変更しないでください |
-  |`fjenv_offline_install` | 未定義 (false) | true だとオフラインインストールを行う | 未定義のまま[3.2 ダウンロード用システム手順 (詳細)](#32-ダウンロード用システム手順-詳細) |
+  |`fjenv_offline_install` | 未定義 (false) | true だとオフラインインストールを行う | |
 
 - 構築ディレクトリを設定する  
   ディレクトリ構成図は3章冒頭を参照してください。
@@ -213,7 +213,7 @@ scp, ftp, 共有ディレクトリ使用、など、システムに応じた方�
 
 ### 3.3. インストール対象システム手順 (詳細)
 
-#### 3.3-B. TensorFlow本体をビルドする
+#### 3.3-A. TensorFlow本体をビルドする
 
 数字で始まるスクリプトを順次実行していきます。
 以下の例は対話型シェルでインストールする場合の例です。コメントの後ろにおおよその所要時間を示してあります (FX700 2.0GHz 48core の実測結果)。  
@@ -240,7 +240,7 @@ $ bash 07_horovod_install.sh 	   [option]     # Horovod のインストール (5
 再ビルドしたい場合はoptionに `rebuild` を指定してください。  
  **`clean` と間違えないようにしてください。`clean` を指定するとダウンロード済みのファイルを消去するので、オフラインインストールにおいてインストール対象システムで指定すると、再度転送が必要になります。**
 
-#### 3.3-C. (オプショナル) サンプルモデルを構築する
+#### 3.3-B. (オプショナル) サンプルモデルを構築する
 
 sample_script 配下に各サンプルモデルごとのディレクトリがあります。
 そのディレクトリ内にある、数字で始まるシェルスクリプトを、
@@ -270,9 +270,9 @@ $ bash 12_train_resnet-4process.sh   # 動作確認 (1ノード, 4プロセス�
 `11_train_resnet-single.sh` の実行結果確認方法は以下の通りです。(以下FX700の結果。FX1000だと10%くらい速い)
 
   ```
-  $ bash 11_train_resnet-single.sh     # 実行 (1プロセス、16コア)
+  $ bash 11_train_resnet-single.sh     # 実行 (1プロセス、12コア)
   ### Start at Mon Aug  9 07:52:23 JST 2021, 11_train_resnet-single.sh rebuild
-    (約150行略)
+    (省略)
   INFO:tensorflow:cross_entropy = 7.6896524, learning_rate = 0.0, train_accuracy = 0.0                          ★ 学習実行
   I0809 07:54:59.046092 281473418508384 basic_session_run_hooks.py:262] cross_entropy = 7.6896524, learning_rate = 0.0, train_accuracy = 0.0
   INFO:tensorflow:loss = 9.084746, step = 0
@@ -412,9 +412,9 @@ Tag: v2.2.0 (2020/4/15)
   $ bash 311_create_pretraining_data.sh                   # 1つ目のタスクのデータ作成 (1分)
   $ bash 312_run_pretraining.sh                           # 1つ目のタスク実行 (1ノード, 1プロセス、24コア) (10分)
   $ bash 313_run_pretraining-2process.sh                  # 1つ目のタスク実行 (1ノード, 2プロセス、24コア/プロセス) (8分)
-  $ bash 321_create_finetuning_data.sh                    # 1つ目のタスクのデータ作成 (1分)
+  $ bash 321_create_finetuning_data.sh                    # 2つ目のタスクのデータ作成 (1分)
   $ bash 322_run_finetuning.sh                            # 2つ目のタスク実行 (1ノード, 2プロセス、24コア/プロセス) (8分)
-  $ bash 323_run_finetuning-2process.sh                   # 1つ目のタスク実行 (1ノード, 2プロセス、24コア/プロセス) (8分)
+  $ bash 323_run_finetuning-2process.sh                   # 2つ目のタスク実行 (1ノード, 2プロセス、24コア/プロセス) (8分)
   ```
 
 1つ目のタスクの動作速度は、出力の `TimeHistory` で確認できます。
@@ -506,7 +506,7 @@ gitのバージョンが古いと起こります。git 2.0 以上を使用して
 
 この場合は、次の1,2いずれかの方法を取ってください。
 1 最初に全部ダウンロードしてからビルドする
-1 ダウンロードするディレクトリとビルドするディレクトリを分ける (別の`PREFIX`になる) 
+1 ダウンロードするディレクトリとビルドするディレクトリを分ける
 
 ## 5. ソフトウェア版数一覧
 
@@ -602,4 +602,3 @@ wrapt                  1.12.1
 ## Copyright
   Copyright RIKEN, Japan 2021  
   Copyright FUJITSU LIMITED 2021
-
