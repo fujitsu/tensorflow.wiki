@@ -456,8 +456,8 @@ Commit id: dc4d11216b (2020/11/8)
   $ bash 40_setup_mask-r-cnn.sh                           # Setup (30 min.)
   $ bash 41-0_download_traindata.sh                       # Download the training data (26GB) (no work for the build, harmless)
   $ bash 41-1_setup_traindata.sh                          # Prepare the training data (3 hour 30 min.)
-  $ bash 42_train_maskrcnn_single.sh                      # Run the task (1node, 1proc、24core) (8 min.)
-  $ bash 43_train_maskrcnn_multi.sh                       # Run the task (1node, 2proc、24core/proc) (25 min.)
+  $ bash 42_train_maskrcnn_single.sh                      # Run the task (1node, 1proc, 24core) (8 min.)
+  $ bash 43_train_maskrcnn_multi.sh                       # Run the task (1node, 2proc, 24core/proc) (25 min.)
   ```
 
 The running speed of the task can be checked in the output `pre-step time`.
