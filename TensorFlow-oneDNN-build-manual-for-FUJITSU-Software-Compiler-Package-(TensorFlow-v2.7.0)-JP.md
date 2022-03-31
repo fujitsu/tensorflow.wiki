@@ -209,7 +209,7 @@ $ bash 07_horovod_install.sh     download       # Horovod のダウンロード
 
 - `$TENSORFLOW_TOP/fcc_build_script/sample_script/02_OpenNMT/dataset`
 - `$TENSORFLOW_TOP/fcc_build_script/sample_script/03_Bert/cased_L-12_H-768_A-12*`
-- `$TENSORFLOW_TOP/fcc_build_script/sample_script/04_Mask-R-CNN/dataset
+- `$TENSORFLOW_TOP/fcc_build_script/sample_script/04_Mask-R-CNN/dataset`
 
 #### 3.2-C. インストール対象システムに転送する
 
