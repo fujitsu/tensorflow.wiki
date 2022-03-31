@@ -53,7 +53,6 @@ TensorFlow のビルドは、インターネットに直接 (またはproxy経�
   |サンプルモデルOpenNMT|5GB|
   |サンプルモデルBERT|1GB|
   |サンプルモデルMask R-CNN|30GB|
-  |-|-|
   |合計|41GB|
 
 なお、ダウンロード先のディレクトリはTensorFlowのソースディレクトリ配下になります。
